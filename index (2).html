@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090710">
+<title>Flores para Anahí</title>
+<style>
+:root{--bg:#090710;--pink:#ff91c8;--mint:#a7f3bd;--muted:#8c879d;--panel:#100e1b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 43%,#32162f 0%,#171020 38%,var(--bg) 78%);color:#f9eaf4;font-family:Georgia,serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 82% 22%,#f9bde1 99%,transparent),radial-gradient(1px 1px at 30% 76%,#fff 99%,transparent),radial-gradient(1px 1px at 72% 84%,#fff 99%,transparent);background-size:230px 190px;opacity:.5}
+main{width:min(1100px,94vw);margin:auto;padding:36px 0 54px;position:relative}
+.topline{font:11px/1.5 ui-monospace,monospace;letter-spacing:3px;color:#e58bbd;text-align:center;text-transform:uppercase}
+h1{text-align:center;font-size:clamp(35px,6vw,62px);font-weight:normal;margin:9px 0 5px;text-shadow:0 0 28px #ff6bb9}
+.subtitle{text-align:center;color:#c8a8c0;font-style:italic;margin:0 0 26px}
+.layout{display:grid;grid-template-columns:minmax(260px,.92fr) minmax(300px,1.08fr);gap:18px;align-items:stretch}
+.panel{background:rgba(11,10,19,.82);border:1px solid #57304f;border-radius:15px;box-shadow:0 18px 55px #0007;overflow:hidden}
+.panel-head{padding:12px 15px;border-bottom:1px solid #38243a;background:#171321;display:flex;align-items:center;gap:8px;font:11px ui-monospace,monospace;color:#c9b5ca}
+.dot{width:8px;height:8px;border-radius:50%;background:#ff7eaf;box-shadow:0 0 9px #ff7eaf}
+.dot:nth-child(2){background:#f7c879}.dot:nth-child(3){background:#9de4b4}
+.filename{margin-left:auto;color:#887d93}
+.code{padding:17px 15px 20px;font:clamp(11px,1.3vw,13px)/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:310px;color:#d8d1e4;white-space:pre-wrap}
+.line{display:block;min-height:1.9em}
+.num{display:inline-block;width:27px;color:#665d76;user-select:none}
+.kw{color:#d69bff}.tag{color:#ff9dbf}.str{color:#a8e6b4}.fn{color:#8bdcff}.comment{color:#82778f}
+.cursor{display:inline-block;width:7px;height:15px;background:#ff9bc9;vertical-align:-3px;animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.status{border-top:1px solid #38243a;padding:10px 15px;color:#a4d9b0;font:11px ui-monospace,monospace;display:flex;justify-content:space-between;gap:8px}
+.garden{min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:20px 12px 10px}
+.garden-label{position:absolute;top:16px;font:10px ui-monospace,monospace;letter-spacing:2px;color:#a18a9e}
+svg{width:min(100%,420px);height:auto;overflow:visible}
+.stem{fill:none;stroke:#79bd83;stroke-width:4;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 2.2s ease}
+.leaf{fill:#83d58d;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:all .7s ease}
+.flower{transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0;transition:transform .9s cubic-bezier(.2,1.6,.4,1),opacity .5s}
+.petal{fill:#ffb5d8;stroke:#fff0f7;stroke-width:1.5}
+.center{fill:#ffe6a4;filter:drop-shadow(0 0 7px #ffd77c)}
+.grown .stem{stroke-dashoffset:0}
+.grown .leaf{opacity:1;transform:scale(1)}
+.grown .flower{opacity:1;transform:scale(1)}
+.flower{transition-delay:.35s}
+.actions{text-align:center;margin-top:16px}
+button{border:1px solid #f5a1ce;background:linear-gradient(135deg,#f7a1cc,#c76ca8);color:#271324;padding:13px 23px;border-radius:999px;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 0 24px #ed78b866;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button:disabled{opacity:.7;cursor:wait}
+.message{max-width:650px;margin:27px auto 0;text-align:center;opacity:0;transform:translateY(12px);transition:opacity 1s,transform 1s;min-height:85px}
+.message.show{opacity:1;transform:translateY(0)}
+.message h2{font-size:clamp(21px,3vw,29px);font-weight:normal;margin:0 0 9px}
+.message p{font-size:15px;line-height:1.7;color:#e0c9da;margin:0}
+.signature{color:#ffadd2!important;font-style:italic;margin-top:8px!important}
+.foot{text-align:center;margin-top:28px;color:#776d81;font:10px ui-monospace,monospace;letter-spacing:1.5px}
+@media(max-width:720px){main{padding-top:26px}.layout{grid-template-columns:1fr}.code{min-height:250px}.garden{min-height:320px}.subtitle{margin-bottom:20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topline">/* un pequeño proyecto hecho con cariño */</div>
+  <h1>Flores para Anahí</h1>
+  <p class="subtitle">A veces, el código también puede hacer florecer algo bonito.</p>
+  <section class="layout">
+    <div class="panel">
+      <div class="panel-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="filename">garden.js</span></div>
+      <div class="code" id="code" aria-live="polite">
+        <span class="line"><span class="num">01</span><span class="comment">// preparando un jardín especial...</span></span>
+        <span class="line"><span class="num">02</span><span class="kw">const</span> destinataria = <span class="str">"Anahí"</span>;</span>
+        <span class="line"><span class="num">03</span><span class="kw">const</span> jardin = <span class="fn">crearJardin</span>();</span>
+        <span class="line"><span class="num">04</span></span>
+        <span class="line"><span class="num">05</span><span class="kw">function</span> <span class="fn">hacerFlorecer</span>() {</span>
+        <span class="line"><span class="num">06</span>&nbsp;&nbsp;jardin.<span class="fn">plantar</span>(<span class="str">"flores"</span>);</span>
+        <span class="line"><span class="num">07</span>&nbsp;&nbsp;jardin.<span class="fn">agregarLuz</span>();</span>
+        <span class="line"><span class="num">08</span>&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"un detalle para Anahí"</span>;</span>
+        <span class="line"><span class="num">09</span>}</span>
+        <span class="line"><span class="num">10</span><span class="cursor"></span></span>
+      </div>
+      <div class="status"><span id="status">● esperando ejecución</span><span>UTF-8&nbsp; | &nbsp;JavaScript</span></div>
+    </div>
+    <div class="panel garden" id="garden">
+      <div class="garden-label">[ VISTA DEL JARDÍN ]</div>
+      <svg viewBox="0 0 420 330" role="img" aria-label="Ramo de cinco flores rosas">
+        <path class="stem" d="M210 285 Q205 220 78 120"/><path class="stem" d="M210 285 Q195 220 145 92"/><path class="stem" d="M210 285 Q210 210 210 70"/><path class="stem" d="M210 285 Q230 220 275 100"/><path class="stem" d="M210 285 Q245 220 342 140"/>
+        <ellipse class="leaf" cx="145" cy="222" rx="22" ry="10" transform="rotate(28 145 222)"/><ellipse class="leaf" cx="175" cy="248" rx="22" ry="10" transform="rotate(-28 175 248)"/><ellipse class="leaf" cx="120" cy="190" rx="20" ry="9" transform="rotate(-28 120 190)"/><ellipse class="leaf" cx="248" cy="230" rx="22" ry="10" transform="rotate(-28 248 230)"/><ellipse class="leaf" cx="280" cy="200" rx="21" ry="9" transform="rotate(25 280 200)"/><ellipse class="leaf" cx="220" cy="185" rx="22" ry="10" transform="rotate(25 220 185)"/>
+        <g transform="translate(78 120)"><g class="flower"><use href="#bloom"/></g></g>
+        <g transform="translate(145 92) scale(1.05)"><g class="flower" style="transition-delay:.55s"><use href="#bloom"/></g></g>
+        <g transform="translate(210 70) scale(1.2)"><g class="flower" style="transition-delay:.75s"><use href="#bloom"/></g></g>
+        <g transform="translate(275 100) scale(1.05)"><g class="flower" style="transition-delay:.95s"><use href="#bloom"/></g></g>
+        <g transform="translate(342 140)"><g class="flower" style="transition-delay:1.15s"><use href="#bloom"/></g></g>
+        <defs><g id="bloom"><ellipse class="petal" cx="0" cy="-20" rx="11" ry="21"/><ellipse class="petal" cx="0" cy="-20" rx="11" ry="21" transform="rotate(60)"/><ellipse class="petal" cx="0" cy="-20" rx="11" ry="21" transform="rotate(120)"/><ellipse class="petal" cx="0" cy="-20" rx="11" ry="21" transform="rotate(180)"/><ellipse class="petal" cx="0" cy="-20" rx="11" ry="21" transform="rotate(240)"/><ellipse class="petal" cx="0" cy="-20" rx="11" ry="21" transform="rotate(300)"/><circle class="center" r="9"/></g></defs>
+      </svg>
+      <div class="actions"><button id="bloomBtn" type="button">▶ Ejecutar código y hacer florecer</button></div>
+    </div>
+  </section>
+  <section class="message" id="message">
+    <h2>Para alguien que hace más bonito el mundo</h2>
+    <p>No quería regalarte flores que se marchitan. Quería crear unas que se quedaran aquí, hechas poco a poco, como esos pequeños detalles que merecen durar.</p>
+    <p class="signature">Con cariño, para Anahí ♡</p>
+  </section>
+  <div class="foot">HECHO CON CÓDIGO · HTML + CSS + JAVASCRIPT · HECHO PARA ANAHÍ</div>
+</main>
+<script>
+(() => {
+  const button = document.getElementById('bloomBtn');
+  const garden = document.getElementById('garden');
+  const message = document.getElementById('message');
+  const status = document.getElementById('status');
+  const code = document.getElementById('code');
+  let running = false;
+  button.addEventListener('click', () => {
+    if (running) {
+      garden.classList.remove('grown');
+      message.classList.remove('show');
+      status.textContent = '● reiniciando jardín...';
+      button.textContent = '▶ Ejecutar código y hacer florecer';
+      running = false;
+      return;
+    }
+    running = true;
+    button.disabled = true;
+    button.textContent = '⌛ Ejecutando...';
+    status.textContent = '● ejecutando hacerFlorecer()';
+    code.classList.remove('pulse');
+    garden.classList.remove('grown');
+    message.classList.remove('show');
+    window.setTimeout(() => {
+      garden.classList.add('grown');
+      status.textContent = '● ejecución completada sin errores';
+      message.classList.add('show');
+      button.disabled = false;
+      button.textContent = '↻ Volver a florecer';
+    }, 450);
+  });
+})();
+</script>
+</body>
+</html>
